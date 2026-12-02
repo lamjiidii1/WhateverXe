@@ -142,7 +142,7 @@ struct XeHost {
  static void wrapPanelSetDisplay(){}static void wrapFramebufferInit(){}
  uintptr_t orgPanelSetDisplay=0,orgFramebufferInit=0;uint8_t *gIOFBVerboseBootPtr=nullptr;
 };
-'''.replace('// DEVICE_ADAPTER',adapter).replace('HOST_STATE',host_state)+provider_classifier.replace('XE::','XeHost::XE::')+surface_setter.replace('XE::','XeHost::XE::')+body+r'''
+'''.replace('// DEVICE_ADAPTER',adapter).replace('HOST_STATE',host_state)+provider_classifier.replace('XE::','XeHost::XE::')+surface_setter.replace('XE::','XeHost::XE::')+'void xePmInstall(KernelPatcher &) {}\n'+body+r'''
 XeHost *XeHost::callbackHost;
 static IOReturn vendor(IOFramebuffer*,uint32_t,uint32_t){return 42;}
 int main(){KernelPatcher patcher;IOPCIDevice gpu,mei;
