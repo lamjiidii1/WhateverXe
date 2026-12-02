@@ -265,6 +265,7 @@ private:
  bool display13DPAltProbeReady {},display13DPProbeReady {},display13TCProbeReady {},display13TCDPProbeReady {},display13FBDPHooksReady {};
  bool adlpDisplaySelected {};
  bool adlpRenderRequested {};
+ bool adlpPrimaryVCS2 {};
  Display13OutputWiring display13BoardWiring(IOService *);
  bool prepareDisplay13BootScanout(IOPCIDevice *);
     bool xelpBindProbe(void *controller);
