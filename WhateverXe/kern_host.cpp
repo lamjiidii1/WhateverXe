@@ -55,7 +55,10 @@ void XeHost::captureFirmware() {
  if(gpu && WIOKit::awaitPublishing(gpu))xe.captureFirmware(gpu,XELP::deviceProfile(gpu));
  DeviceInfo::deleter(info);
 }
+void xePmInstall(KernelPatcher &patcher);
 void XeHost::processKernel(KernelPatcher &patcher) {
+ // XE-PM (-wex-pm) first: DeviceInfo::create can block.
+ xePmInstall(patcher);
  kernelProcessed=true;
  auto info=DeviceInfo::create();if(!info)return;
  auto gpu=OSDynamicCast(IOPCIDevice,info->videoBuiltin);
