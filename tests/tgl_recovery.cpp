@@ -36,7 +36,7 @@ int main() {
 		TGLRecovery::field<uint32_t>(affected,0x20)=2;
 		TGLRecovery::field<uint32_t>(affected,0x17C)=initial;
 		nativeOK=ok;replaceScheduler=replace;resets=resumes=stage=0;
-		const auto result=TGLRecovery::resetAndResume(channel);
+		const auto result=TGLRecovery::resetAndResume(channel,TGLRecovery::StampOps {});
 		assert(resets==1 && resumes==1 && stage==2 && result.resetOK==ok);
 		assert(result.affected==reinterpret_cast<uintptr_t>(affected) && result.index==2);
 		assert(result.failuresBefore==initial && result.failuresAfter==initial+unsigned(!ok));
